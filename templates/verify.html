@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Verify Product</h2>
+
+<div class="card p-4 shadow mb-4">
+    <form method="POST">
+        <input type="text" name="product_id" class="form-control mb-3" placeholder="Enter Product ID" required>
+        <button class="btn btn-primary">Verify</button>
+    </form>
+</div>
+
+<h4>Scan QR Code</h4>
+<div id="reader" style="width:300px;"></div>
+
+{% if result %}
+    <div class="alert {% if result == 'Original Product' %}alert-success{% else %}alert-danger{% endif %} mt-3">
+        {{ result }}
+    </div>
+{% endif %}
+
+{% if product %}
+    <div class="card p-3 mt-3">
+        <p><strong>ID:</strong> {{ product[0] }}</p>
+        <p><strong>Name:</strong> {{ product[1] }}</p>
+        <p><strong>Manufacturer:</strong> {{ product[2] }}</p>
+        <p><strong>Date:</strong> {{ product[3] }}</p>
+    </div>
+{% endif %}
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script>
+function onScanSuccess(decodedText) {
+    document.querySelector('input[name="product_id"]').value = decodedText;
+}
+
+let scanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
+scanner.render(onScanSuccess);
+</script>
+
+{% endblock %}
